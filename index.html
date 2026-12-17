@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nb">
+<meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grøftekompisen</title>
+<link rel="stylesheet" href="stil.css">
+<header>
+<div>
+<svg width="38" height="38" viewBox="0 0 40 40">
+<rect width="40" height="40" rx="10" fill="#ffbf43"/>
+<path d="M4 11H11L15 30H25L29 11H36" fill="none" stroke="#102b40" stroke-width="3"/>
+<circle cx="20" cy="22" r="4" fill="#102b40"/>
+</svg>Grøftekompisen<button id="historyBtn">Lagret (0)</button>
+</div>
+</header>
+<main>
+<nav>
+</nav>
+<section>
+<aside>
+<h1>
+</h1>
+<select aria-label="Beregningsmåte">
+</select>
+<div id="fields">
+</div>
+</aside>
+<footer>
+<div id="result" aria-live="polite">
+</div>
+<button id="save">Lagre beregning</button>
+</footer>
+</section>
+<p id="hint">
+</p>
+</main>
+<dialog>
+<button style="float:right" onclick="this.parentElement.close()">Lukk</button>
+<h2>Lagrede beregninger</h2>
+<p>Bare i denne nettleseren. Trykk på en beregning for å åpne den.</p>
+<div id="list">
+</div>
+</dialog>
+<script src="app.js">
+</script>
+</html>
