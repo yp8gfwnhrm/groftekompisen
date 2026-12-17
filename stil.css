@@ -1,0 +1,52 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#132c40;font:16px system-ui}
+main,header div{max-width:970px;margin:auto;padding:0 18px}
+header{background:#102b40;color:white}
+header div,nav,section,article{display:flex;align-items:center;gap:12px}
+header div{height:76px;font-size:21px;font-weight:750;letter-spacing:-.7px}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:10px;min-height:50px;padding:10px 15px;font-weight:650}
+button{cursor:pointer;background:white}
+header button{margin-left:auto;background:#244359;font-size:15px}
+nav{margin:32px 0 20px}
+nav button{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;border:1px solid #dae1e5;padding:14px 2px}
+nav svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8}
+button.active,#save{background:#ffbf43;border-color:#ffbf43;color:#132838}
+section{align-items:stretch;gap:20px}
+aside,footer,dialog{background:white;padding:28px;border-radius:18px;flex:1;min-width:0;border:1px solid #dfe5e8}
+h1,h2{margin:0 0 16px;letter-spacing:-.7px;font-size:25px}
+select,input{width:100%;border:1px solid #c6d1d9;background:#f9fbfc}
+input{font-size:21px;padding-right:60px}
+label{display:block;position:relative;font-weight:600;font-size:15px;margin-top:17px}
+label span{position:absolute;right:15px;bottom:16px;color:#536675}
+input{margin-top:6px}
+footer{background:#102e45;color:white;display:flex;flex-direction:column;border:none}
+small{color:#b9d1de;font-weight:650;letter-spacing:1.5px}
+strong{display:block;font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;color:#ffca63;overflow-wrap:anywhere}
+footer svg{width:100%;margin:12px 0}
+article{justify-content:space-between;padding:11px 0;border-top:1px solid #ffffff29;flex-wrap:wrap}
+#save{margin-top:auto;width:100%}
+#result{margin-bottom:16px}
+p{font-size:14px;color:#526675;line-height:1.55}
+dialog{width:min(460px,95vw)}
+dialog::backdrop{background:#102b4088}
+dialog button{background:#edf2f5;margin:4px}
+#list{display:grid}
+#list button{text-align:left;flex:1}
+button:disabled{opacity:.6}
+button:hover{filter:brightness(.94)}
+
+@media(max-width:680px){section{display:grid;grid-template-columns:100%;gap:12px}
+aside,footer{padding:18px}
+nav{gap:6px;margin:15px 0}
+nav button{flex-direction:column;font-size:14px;gap:4px;padding:9px 0}
+header div{font-size:18px;height:64px;gap:6px}
+header button{padding:8px}
+main{padding:0 12px}
+label{margin-top:10px}
+footer svg{max-height:112px}
+}
+
+
+nav button{min-width:0}
+@media(max-width:480px){nav button{font-size:13px;padding-inline:1px}}
