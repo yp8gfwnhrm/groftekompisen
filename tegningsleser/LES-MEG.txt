@@ -1,0 +1,45 @@
+GRØFTEKOMPISEN – TEGNINGSLESER
+Første prøveversjon
+
+INSTALLER I PROSJEKTET
+1. Kopier hele mappen tegningsleser til Grøftekompisen-mappen.
+   Du skal ha tegningsleser, index.html og app.js ved siden av hverandre.
+2. Åpne index.html i Visual Studio Code.
+3. Legg denne linjen under den eksisterende app.js-scriptkoden,
+   før avsluttende </html> eller </body>, avhengig av filen:
+
+<script src="tegningsleser/tegningsleser.js"></script>
+
+4. Lagre med Cmd + S.
+
+TEST LOKALT
+Du trenger en lokal webserver for at OCR-motoren kan lese filer.
+Åpne Terminal > New Terminal i Visual Studio Code.
+Kontroller at terminalen står i prosjektmappen og skriv:
+
+python3 -m http.server 8000 --bind 127.0.0.1
+
+Åpne deretter http://localhost:8000 i Safari.
+Trykk Les høyder fra tegning, Prøv testtegning og Les høyder fra bildet.
+Sett laserhøyden til 54,660. Navngi og kontroller tre riktige koter.
+Forventede stangmål:
+  52,940 -> 1,720 m
+  52,690 -> 1,970 m
+  51,250 -> 3,410 m
+Testtegningen har også en lengde på 25,00 m. Dette tallet er IKKE en kote.
+Fjern den kandidaten.
+
+Du kan også åpne den eksisterende appen fra egen HTTPS-webserver
+når hele mappen er lagt til der. Test lokalt før du deler med kollegaer.
+Du kan stoppe den lokale serveren med Ctrl + C i terminalen.
+
+OM FUNKSJONEN
+Tesseract.js 7.0.0 utfører tekstgjenkjenning lokalt i nettleseren.
+OCR-motor, WASM og språkmodell er med i mappen; ingen API-nøkkel trengs.
+Appen laster ikke opp bilder og lagrer ikke OCR-resultatene permanent.
+Tallene fra OCR er kun mulige koter, og andre mål kan også bli funnet.
+Bekreft punkt, kote, meter og referanse mot godkjent originaltegning.
+Koten må være under eller lik laserplanet. Bruk kontrollert vannrett laser.
+Beregning og OCR på den fiktive testtegningen er testet i kode.
+Den faktiske nettleserflyten må fortsatt testes på Mac og iPhone.
+Ingen PDF-lesing eller automatisk identifikasjon av punkttyper ennå.
