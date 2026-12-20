@@ -188,7 +188,7 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
-// Grøftekompisen: integrert konto, personvern og brukervilkår.
+// Grøftekompisen v3.2: integrert konto, personvern og brukervilkår.
 // Last etter app.js og tegningsleser/tegningsleser.js.
 // Fungerer som en lokal test uten personopplysninger eller opprettelse av kontoer.
 ;(() => {
@@ -242,10 +242,10 @@
     }
     const welcome=makeDialog('gk-account-dialog','gk-account-title',`
       <div class="gk-brand"><span class="gk-brand-mark" aria-hidden="true">GK</span><span class="gk-brand-name">Grøftekompisen</span></div>
-      <h2 id="gk-account-title">Velkommen!</h2>
-      <p>Logg inn med e-post eller fortsett til arbeidsverktøyene.</p>
-      <p class="gk-notice" data-preview><strong>Testversjon.</strong> E-postinnlogging er ikke aktivert. Ikke oppgi ekte e-post. Du kan bruke appen uten konto.</p>
-      <form data-email-form>
+      <h2 id="gk-account-title">Innstillinger</h2>
+      <p data-account-intro>Du kan bruke arbeidsverktøyene uten konto.</p>
+      <p class="gk-notice" data-preview>E-postinnlogging er ikke tilgjengelig ennå. Beregninger og dokumentasjon lagres lokalt i denne nettleseren.</p>
+      <form data-email-form hidden>
         <label>E-postadresse<input type="email" data-email placeholder="navn@eksempel.no" autocomplete="email" required disabled></label>
         <label class="gk-check"><input type="checkbox" data-accept required disabled><span>Jeg godtar brukervilkårene og har fått informasjon om personvern.</span></label>
         <button type="submit" class="gk-primary" data-send disabled>Send engangskode</button>
@@ -257,7 +257,7 @@
         <button type="button" class="gk-secondary" data-reset>Bruk en annen e-post</button>
       </form>
       <p data-status aria-live="polite"></p>
-      <button type="button" class="gk-secondary" data-guest>Fortsett uten konto</button>
+      <button type="button" class="gk-secondary" data-guest>Lukk</button>
       <button type="button" class="gk-secondary" data-logout hidden>Logg ut</button>
       <div class="gk-links"><button type="button" data-privacy>Personvern</button><button type="button" data-terms>Brukervilkår</button></div>
     `);
@@ -296,7 +296,7 @@
     let client=null, pending='',active=false,busy=false;
     const status=s=>{q('[data-status]').textContent=s;};
     function reset(){
-      emailForm.hidden=false;otpForm.hidden=true;email.value='';otp.value='';accept.checked=false;pending='';status('');
+      emailForm.hidden=!client;otpForm.hidden=true;email.value='';otp.value='';accept.checked=false;pending='';status('');
     }
     function showWelcome(){
       if(welcome.open)return;
@@ -304,7 +304,7 @@
         emailForm.hidden=true;otpForm.hidden=true;guest.textContent='Tilbake til appen';
         q('[data-logout]').hidden=false;
       }else{
-        reset();guest.textContent='Fortsett uten konto';q('[data-logout]').hidden=true;
+        reset();guest.textContent=client?'Fortsett uten konto':'Lukk';q('[data-logout]').hidden=true;
       }
       welcome.showModal();
       guest.focus();
@@ -323,6 +323,8 @@
         const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
         client=createClient(CONFIG.url,CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
         q('[data-preview]').textContent='Engangskode sendes på e-post.';
+        q('[data-account-intro]').textContent='Logg inn med e-post eller fortsett uten konto.';
+        if(!active){emailForm.hidden=false;guest.textContent='Fortsett uten konto';}
         email.disabled=false;accept.disabled=false;send.disabled=false;
         client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){active=false;open.firstElementChild.textContent='Konto, personvern og brukervilkår';}});
       }catch{client=null;status('Innloggingstjenesten er ikke tilgjengelig.');}
@@ -359,7 +361,8 @@
       catch{status('Utlogging mislyktes. Prøv på nytt.');}
       finally{busy=false;q('[data-logout]').disabled=false;}
     };
-    showWelcome();ready();
+    // Start direkte i arbeidsverktøyene. Innstillinger åpnes bare ved eget valg.
+    ready();
   }
   if(typeof document==='undefined')return;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
